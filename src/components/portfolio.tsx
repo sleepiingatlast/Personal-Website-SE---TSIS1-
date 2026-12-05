@@ -5,7 +5,9 @@ import {
   ArrowUp,
   BookOpen,
   Camera,
+  ChevronDown,
   Dice5,
+  ExternalLink,
   Github,
   GraduationCap,
   Mail,
@@ -19,8 +21,16 @@ import {
   sectionIds,
   socialLinks,
   type Language,
+  type ProjectFilter,
 } from "@/lib/portfolio-content";
 import portrait from "@/assets/sandugash-portrait.png.asset.json";
+
+const projectFilters: ProjectFilter[] = [
+  "all",
+  "informationSystems",
+  "softwareEngineering",
+  "webDevelopment",
+];
 
 function Section({
   id,
@@ -50,7 +60,12 @@ function Section({
 export function Portfolio() {
   const [language, setLanguage] = useState<Language>("en");
   const [activeSection, setActiveSection] = useState<string>("home");
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
   const t = content[language];
+  const visibleProjects =
+    activeFilter === "all"
+      ? t.projectItems
+      : t.projectItems.filter((project) => project.category === activeFilter);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -93,7 +108,7 @@ export function Portfolio() {
             </p>
           </div>
         </div>
-        <nav className="sidebar-nav" aria-label={t.nav[0]}>
+        <nav className="sidebar-nav" aria-label={t.navigationLabel}>
           {sectionIds.map((id, i) => (
             <a
               key={id}
@@ -182,9 +197,28 @@ export function Portfolio() {
               <h3 className="education-title">{t.school}</h3>
               <p className="education-detail">{t.schoolLevel}</p>
             </div>
+            <span className="academic-badge academic-badge-muted">{t.schoolStatus}</span>
           </div>
         </Section>
-        <Section id="projects" number="02" label={t.nav[2] ?? ""} title={t.projects}>
+        <Section id="experience" number="02" label={t.nav[2] ?? ""} title={t.experience}>
+          <div className="experience-list">
+            {t.experienceItems.map((item) => (
+              <article className="experience-item" key={item.title}>
+                <div className="experience-heading">
+                  <div className="min-w-0">
+                    <h3 className="experience-title">{item.title}</h3>
+                    <p className="experience-organization">
+                      {item.organization} · {item.organizationDetail}
+                    </p>
+                  </div>
+                  <span className="experience-period">{item.period}</span>
+                </div>
+                <p className="experience-description">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </Section>
+        <Section id="projects" number="03" label={t.nav[3] ?? ""} title={t.projects}>
           <p className="body-copy">{t.projectsIntro}</p>
           <p className="eyebrow mt-7">{t.subjectsLabel}</p>
           <ul className="subject-list">
@@ -195,20 +229,45 @@ export function Portfolio() {
             ))}
           </ul>
           <p className="eyebrow">{t.selectedLabel}</p>
-          <div className="project-list">
-            {t.projectItems.map((project, i) => (
-              <article className="project-item" key={i}>
-                <span className="project-index">0{i + 1}</span>
+          <div className="project-filters" role="group" aria-label={t.filterLabel}>
+            {projectFilters.map((filter) => (
+              <Button
+                key={filter}
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="project-filter"
+                aria-pressed={activeFilter === filter}
+                onClick={() => setActiveFilter(filter)}
+              >
+                {t.projectFilters[filter]}
+              </Button>
+            ))}
+          </div>
+          <div className="project-list" aria-live="polite">
+            {visibleProjects.map((project, i) => (
+              <article className="project-item" key={project.category}>
+                <span className="project-index">{String(i + 1).padStart(2, "0")}</span>
                 <div className="min-w-0">
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-description">{project.description}</p>
-                  <p className="project-category">{project.category}</p>
+                  <div className="project-meta">
+                    <p className="project-category">{t.projectFilters[project.category]}</p>
+                    {project.link && (
+                      <Button asChild variant="outline" size="sm" className="project-link">
+                        <a href={project.link} target="_blank" rel="noopener noreferrer">
+                          {t.viewProject}
+                          <ExternalLink size={13} aria-hidden="true" />
+                        </a>
+                      </Button>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
           </div>
         </Section>
-        <Section id="activities" number="03" label={t.nav[3] ?? ""} title={t.activities}>
+        <Section id="activities" number="04" label={t.nav[4] ?? ""} title={t.activities}>
           <p className="body-copy">{t.activitiesIntro}</p>
           <ul className="hobby-list">
             {[Camera, Dice5, BookOpen].map((Icon, i) => (
@@ -218,12 +277,29 @@ export function Portfolio() {
               </li>
             ))}
           </ul>
+          <details className="favorite-books">
+            <summary>
+              <span>
+                <BookOpen size={16} aria-hidden="true" />
+                {t.favoriteBooksLabel}
+              </span>
+              <ChevronDown className="books-chevron" size={16} aria-hidden="true" />
+            </summary>
+            <ol className="book-list">
+              {t.favoriteBooks.map((book) => (
+                <li key={book.title}>
+                  <span className="book-author">{book.author}</span>
+                  <cite>{book.title}</cite>
+                </li>
+              ))}
+            </ol>
+          </details>
           <div className="future-note">
             <h3 className="eyebrow">{t.futureLabel}</h3>
             <p>{t.future}</p>
           </div>
         </Section>
-        <Section id="contact" number="04" label={t.nav[4] ?? ""} title={t.contact}>
+        <Section id="contact" number="05" label={t.nav[5] ?? ""} title={t.contact}>
           <p className="body-copy">{t.contactIntro}</p>
           <div className="contact-links">
             <a href={socialLinks.email}>
@@ -241,9 +317,6 @@ export function Portfolio() {
           <p className="privacy-copy">{t.privacy}</p>
         </Section>
         <footer className="portfolio-footer">
-          <span>
-            © 2026 {t.name}. {t.footer}
-          </span>
           <a href="#home" className="inline-flex items-center gap-2">
             {t.backTop}
             <ArrowUp size={12} />
