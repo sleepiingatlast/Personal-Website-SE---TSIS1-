@@ -290,7 +290,8 @@ html {
   min-width: 0;
 }
 .intro-section {
-  padding: 8px 0 58px;
+  padding: 20px 0 64px;
+  scroll-margin-top: 24px;
 }
 .eyebrow {
   color: var(--label);
@@ -397,6 +398,54 @@ html {
   white-space: nowrap;
   margin-top: 2px;
 }
+.academic-badge-muted {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+.experience-list {
+  display: grid;
+  gap: 26px;
+}
+.experience-item {
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--border);
+}
+.experience-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.experience-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.experience-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.experience-organization {
+  margin-top: 6px;
+  color: var(--primary);
+  font-size: 11px;
+  line-height: 1.65;
+}
+.experience-period {
+  flex-shrink: 0;
+  max-width: 180px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 1.65;
+  text-align: right;
+}
+.experience-description {
+  margin-top: 11px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.8;
+}
 .subject-list {
   display: flex;
   flex-wrap: wrap;
@@ -410,6 +459,35 @@ html {
   border: 1px solid var(--border);
   border-radius: 4px;
   line-height: 1.5;
+}
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+.project-filters .project-filter {
+  height: auto;
+  min-height: 32px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: normal;
+  text-align: left;
+}
+.project-filters .project-filter:hover {
+  color: var(--primary);
+  background: var(--accent);
+}
+.project-filters .project-filter[aria-pressed="true"] {
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-color: var(--primary);
 }
 .project-list {
   margin-top: 10px;
@@ -442,10 +520,87 @@ html {
   color: var(--muted-foreground);
   margin: 7px 0 10px;
 }
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 .project-category {
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1.6;
   color: var(--label);
+}
+.project-link {
+  height: 30px;
+  padding: 0 10px;
+  color: var(--primary);
+  font-size: 10px;
+}
+.project-link:hover {
+  color: var(--primary);
+  background: var(--accent);
+}
+.favorite-books {
+  margin: 0 0 28px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--card);
+}
+.favorite-books summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.favorite-books summary::-webkit-details-marker {
+  display: none;
+}
+.favorite-books summary > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.books-chevron {
+  flex-shrink: 0;
+  transition: transform 180ms;
+}
+.favorite-books[open] .books-chevron {
+  transform: rotate(180deg);
+}
+.book-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 17px 34px;
+  border-top: 1px solid var(--border);
+  list-style: decimal;
+}
+.book-list li {
+  padding: 14px 16px 0 4px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.book-list li::marker {
+  color: var(--label);
+  font-size: 10px;
+}
+.book-author {
+  display: block;
+  color: var(--foreground);
+  font-weight: 500;
+}
+.book-list cite {
+  display: block;
+  margin-top: 2px;
 }
 .hobby-list {
   display: flex;
@@ -497,7 +652,7 @@ html {
   border-top: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 18px;
   padding: 23px 0 32px;
   font-size: 10px;
@@ -587,7 +742,7 @@ html {
     margin-top: 0;
   }
   .intro-section {
-    padding: 35px 0 39px;
+    padding: 40px 0 44px;
   }
   .intro-heading {
     font-size: 32px;
@@ -613,6 +768,20 @@ html {
   }
   .education-title {
     font-size: 13px;
+  }
+  .academic-badge {
+    white-space: normal;
+  }
+  .experience-heading {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .experience-period {
+    max-width: none;
+    text-align: left;
+  }
+  .project-meta {
+    align-items: flex-start;
   }
   .hobby-list {
     gap: 16px;
